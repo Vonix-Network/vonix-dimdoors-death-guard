@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "network.vonix.bod.dimdoorsdeathguard.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "vonixdimdoorsdeathguard.refmap.json",
+  "server": [
+    "TeleportUtilMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

@@ -1,0 +1,48 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version "2.0.148"
+}
+
+base {
+    archivesName = 'vonix_dimdoors_death_guard'
+}
+
+version = '0.1.0'
+// The host exposes a JDK 25 compiler but only a JRE 21; the root build still
+// forces Java 21 bytecode via options.release = 21.
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+neoForge {
+    enable {
+        version = project.neo_version
+        disableRecompilation = true
+    }
+
+    runs {
+        configureEach {
+            if (project.hasProperty('runDir')) {
+                gameDirectory = project.file(project.property('runDir'))
+            }
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        vonixdimdoorsdeathguard {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+tasks.named('jar') {
+    manifest {
+        attributes(
+                'Implementation-Title': 'vonix_dimdoors_death_guard',
+                'Implementation-Version': project.version,
+                'Specification-Title': 'vonix_dimdoors_death_guard'
+        )
+    }
+}

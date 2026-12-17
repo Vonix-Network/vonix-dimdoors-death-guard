@@ -1,0 +1,34 @@
+modLoader = "javafml"
+loaderVersion = "$loader_version_range"
+license = "$mod_license"
+
+[[mixins]]
+config = "vonixdimdoorsdeathguard.mixins.json"
+
+[[mods]]
+modId = "vonixdimdoorsdeathguard"
+version = "${file.jarVersion}"
+displayName = "Vonix DimensionalDoors Death Guard"
+authors = "$mod_authors"
+description = '''Server-side companion patch for DimensionalDoors 6.2.2. Keeps death-to-Limbo enabled and skips only a null-entity teleport call produced by body-replacement death chains.'''
+
+[[dependencies.vonixdimdoorsdeathguard]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "SERVER"
+
+[[dependencies.vonixdimdoorsdeathguard]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "SERVER"
+
+[[dependencies.vonixdimdoorsdeathguard]]
+modId = "dimdoors"
+type = "optional"
+versionRange = "[6.2.2,7)"
+ordering = "AFTER"
+side = "SERVER"
